@@ -1,9 +1,10 @@
 {
-  "name": "inoproshop-mcp-improved",
-  "version": "1.1.2",
-  "description": "InoProShop MCP with verified edits, persistent session ownership and explicit online operations",
+  "name": "automation-electrical-engineer-ai-mcp",
+  "version": "2.0.0",
+  "description": "Automation electrical engineering MCP gateway for EPLAN, local PLC programs and Weintek HMI, with the InoProShop server included",
   "main": "dist/server.js",
   "bin": {
+    "automation-electrical-engineer-ai-mcp": "dist/engineer.js",
     "inoproshop-mcp": "dist/bin.js"
   },
   "files": [
@@ -14,11 +15,12 @@
     "config/",
     "IMPROVEMENT_PLAN.md",
     "VALIDATION.md",
-    "AUDIT_1.1.md"
+    "AUDIT_1.1.md",
+    "INOPROSHOP.md"
   ],
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "build": "npm run clean && tsc && node -e \"require('fs').cpSync('src/scripts','dist/scripts',{recursive:true})\"",
+    "build": "npm run clean && tsc && node -e \"require('fs').cpSync('src/scripts','dist/scripts',{recursive:true});require('fs').copyFileSync('src/engineer.cjs','dist/engineer.js')\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
@@ -37,9 +39,9 @@
   "author": "luke-harriman",
   "repository": {
     "type": "git",
-    "url": "https://github.com/x2124824695-stack/inoproshop-mcp.git"
+    "url": "https://github.com/x2124824695-stack/automation-electrical-engineer-ai-mcp.git"
   },
-  "homepage": "https://github.com/x2124824695-stack/inoproshop-mcp#readme",
+  "homepage": "https://github.com/x2124824695-stack/automation-electrical-engineer-ai-mcp#readme",
   "license": "MIT",
   "engines": {
     "node": ">=18"
@@ -58,7 +60,7 @@
     "vitest": "^1.6.0"
   },
   "bugs": {
-    "url": "https://github.com/x2124824695-stack/inoproshop-mcp/issues"
+    "url": "https://github.com/x2124824695-stack/automation-electrical-engineer-ai-mcp/issues"
   },
   "contributors": [
     {

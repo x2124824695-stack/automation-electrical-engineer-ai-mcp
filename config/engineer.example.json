@@ -1,0 +1,18 @@
+{
+  "services": {
+    "eplan": {
+      "command": "C:/Tools/EPLAN-MCP/.venv/Scripts/python.exe",
+      "args": ["-X", "utf8", "C:/Tools/EPLAN-MCP/eplan-local/server_launcher.py"],
+      "env": {"EPLAN_MCP_MODE": "discovery", "PYTHONUTF8": "1"}
+    },
+    "plc-mcp": {
+      "command": "node",
+      "args": ["C:/Tools/PLC-MCP/server.mjs"]
+    },
+    "weintek": {
+      "command": "C:/Tools/weintek-mcp/.venv/Scripts/python.exe",
+      "args": ["-m", "weintek_mcp.server"],
+      "env": {"WEINTEK_CONFIG": "C:/Tools/weintek-mcp/config/local.json", "PYTHONUTF8": "1"}
+    }
+  }
+}
