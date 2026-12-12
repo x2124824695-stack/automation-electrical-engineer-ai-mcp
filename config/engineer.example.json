@@ -9,6 +9,14 @@
       "command": "node",
       "args": ["C:/Tools/PLC-MCP/server.mjs"]
     },
+    "mcgs": {
+      "command": "C:/Tools/mcgs/.venv/Scripts/python.exe",
+      "args": ["-B", "-X", "utf8", "C:/Tools/mcgs/gateway.py"]
+    },
+    "wincc-unified": {
+      "command": "C:/Tools/WinCCUnifiedMCP/.venv/Scripts/python.exe",
+      "args": ["-B", "-X", "utf8", "C:/Tools/WinCCUnifiedMCP/gateway.py"]
+    },
     "weintek": {
       "command": "C:/Tools/weintek-mcp/.venv/Scripts/python.exe",
       "args": ["-m", "weintek_mcp.server"],

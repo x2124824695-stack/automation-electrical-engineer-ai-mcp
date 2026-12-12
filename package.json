@@ -1,7 +1,7 @@
 {
   "name": "automation-electrical-engineer-ai-mcp",
-  "version": "2.0.0",
-  "description": "Automation electrical engineering MCP gateway for EPLAN, local PLC programs and Weintek HMI, with the InoProShop server included",
+  "version": "2.1.0",
+  "description": "MCP gateway and engineering skills for EPLAN, PLC programs, Weintek, WinCC Unified and MCGS, including an InoProShop server",
   "main": "dist/server.js",
   "bin": {
     "automation-electrical-engineer-ai-mcp": "dist/engineer.js",
@@ -12,7 +12,9 @@
     "README.md",
     "LICENSE",
     "NOTICE.md",
-    "config/",
+    "config/*.example.json",
+    "skills/",
+    "Install-Skills.ps1",
     "IMPROVEMENT_PLAN.md",
     "VALIDATION.md",
     "AUDIT_1.1.md",

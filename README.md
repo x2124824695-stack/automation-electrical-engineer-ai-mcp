@@ -1,6 +1,6 @@
 # 自动化电气工程师 AI MCP 工具
 
-一个本地 stdio MCP 入口可以调用 EPLAN、PLC 和威纶通 EasyBuilder Pro。总控从配置中启动所需服务，读取其工具定义，并在同一客户端会话里复用后端连接。仓库自带汇川 InoProShop 服务；EPLAN、多品牌 PLC 和威纶通服务使用工作站已安装的版本。
+一个本地 stdio MCP 入口可以调用 EPLAN、多品牌 PLC、威纶通 EasyBuilder Pro、西门子 WinCC Unified 和昆仑通态 MCGS。总控按需启动服务并复用会话。仓库自带汇川 InoProShop 服务，其余服务使用工作站已安装的版本。
 
 ## 安装
 
@@ -11,7 +11,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-也可在 [GitHub Releases](https://github.com/x2124824695-stack/automation-electrical-engineer-ai-mcp/releases) 下载已构建的 `.tgz`。在本地工具目录运行 `npm install --ignore-scripts ./automation-electrical-engineer-ai-mcp-2.0.0.tgz` 安装依赖。此时下方配置中脚本的位置为该目录下的 `node_modules/automation-electrical-engineer-ai-mcp/dist/engineer.js`。
+使用已构建的 `.tgz` 时，在本地工具目录运行 `npm install --ignore-scripts ./automation-electrical-engineer-ai-mcp-2.1.0.tgz` 安装依赖。此时下方配置中脚本的位置为该目录下的 `node_modules/automation-electrical-engineer-ai-mcp/dist/engineer.js`。
 
 复制 [后端配置示例](config/engineer.example.json) 到本机，例如 `C:/Tools/engineer.local.json`。只填写已经安装的服务，并将各服务实际的 stdio `command`、`args`、`env` 及可选 `cwd` 填入。示例中的路径需要替换为实际绝对路径。在 MCP 客户端注册总控，例如 Codex 配置如下。
 
@@ -23,6 +23,18 @@ tool_timeout_sec = 240
 ```
 
 只有汇川软件时，后端配置也可只含 `services.inovance`。其值使用 [汇川配置示例](config/mcp.example.json) 中的 `command` 和 `args`，将脚本指向本仓库的 `dist/bin.js`。原有 `inoproshop-mcp` 命令和直接调用方式继续可用。[汇川使用手册与验证范围](INOPROSHOP.md)
+
+## 使用随包技能
+
+直接调用 `engineer_guide` 可读[跨工程联查流程](skills/electrical-engineer-mcp/SKILL.md)。传入 `service` 可查看对应操作指南。七个技能随安装包提供，读取指南时无需启动工程软件。Codex 用户也可在源码或安装包根目录运行 `.\Install-Skills.ps1`。默认保留本机改过的文件，按名称安装用 `-Name electrical-plc`，更新指定技能加 `-UpdateExisting`。
+
+| 任务 | 直接调用 |
+| --- | --- |
+| 查看已配置服务 | `engineer_services` |
+| 检查接入 | `engineer_check` 传入 service 检查一项，省略时并行检查所有已配置服务。ok 表示 MCP 端点及调用正常，工程连接与编辑器状态单列。 |
+| 搜索工具 | `engineer_tools` 支持 query 和 compact。先用 compact 列名，再按名称取完整参数结构。按 nextCursor 继续查后续页。 |
+| 读程序正文 | `engineer_read_program` 传入绝对 path，按返回的 object 读正文。需要本机 plc-mcp。 |
+| 核对触摸屏 | 选择 [威纶通](skills/electrical-weintek/SKILL.md)、[WinCC Unified](skills/electrical-wincc/SKILL.md) 或 [MCGS](skills/electrical-mcgs/SKILL.md) 工作流。 |
 
 ## 用总控读本地工程
 
